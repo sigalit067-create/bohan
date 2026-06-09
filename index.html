@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בוחן שיקול דעת ניהולי לאחמ"שיות</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #f0fdfa; /* רקע עדין ורפואי יותר */
+        }
+        .rationale-content {
+            transition: all 0.5s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .rationale-content.open {
+            max-height: 800px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 1rem;
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        /* אפקט ריחוף מעט מרים את הכפתור */
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-teal-600 to-blue-700 text-white shadow-lg py-10 px-4 mb-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-md">🏥 בוחן שיקול דעת ניהולי (SJT)</h1>
+            <p class="text-blue-100 text-lg md:text-xl font-light">ממעניקת טיפול לאחראית משמרת - סדנת הכנה ופיתוח מקצועי</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4">
+        
+        <!-- Instructions -->
+        <div class="bg-white rounded-xl shadow-sm p-6 mb-8 border-r-4 border-teal-500 flex items-start gap-4">
+            <div class="text-3xl mt-1">💡</div>
+            <div>
+                <h2 class="text-xl font-semibold mb-2 text-teal-800">איך זה עובד?</h2>
+                <p class="text-gray-600">לפנייך 6 שאלות המתארות דילמות מחיי היומיום של אחראית המשמרת במחלקה. <strong>לחצי על התגובה הנכונה ביותר לדעתך</strong>. לאחר הלחיצה, תקבלי משוב מיידי ויוצג הרציונל המקצועי (בהתאם לנהלי בטיחות ואיכות הטיפול).</p>
+            </div>
+        </div>
+
+        <!-- Quizzes Container -->
+        <div class="space-y-8">
+
+            <!-- Scenario 1 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">🛑</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 1: ניהול עומסים ומשאבים</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> משמרת עמוסה. את מקבלת הודעה על הגעת מטופל מונשם מהמיון בעוד 10 דקות. במקביל, אחות בצוות מודיעה שהיא לא חשה בטוב וחייבת לעזוב את המשמרת.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">מהי הפעולה הניהולית הראשונה שלך?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q1-options">
+                    <button onclick="checkAnswer(this, false, 'rat1')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> קבלת המטופל המונשם בעצמך, כי שאר הצוות עמוס ואין מי שיקבל אותו.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat1')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> יצירת קשר מיידי עם המפקחת התורנית להצגת תמונת המצב ובקשת תגבור, תוך חלוקה מחדש של המטופלים.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat1')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> סירוב לקבל את המטופל מהמיון עד שיימצא מחליף לאחות שעוזבת.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat1')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> לשבץ כוח עזר או סטודנטית להשגיח על המטופל המונשם עד שמישהי תתפנה.
+                    </button>
+                </div>
+                
+                <div id="rat1" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: תקשורת והאצלת סמכויות</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> כאחמ"שית, התפקיד הוא לא "לסתום חורים" עם הגוף שלך, אלא לנהל את המשאבים. כניסה לחדר טראומה תשאיר את כל המחלקה ללא ניהול וללא אחראית כשהצוות בחסר. חובה לשקף את המצב למפקחת מיד (במודל SBAR) ולנהל את חלוקת העבודה מחדש.</p>
+                </div>
+            </div>
+
+            <!-- Scenario 2 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">🤝</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 2: חונכות תחת לחץ</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> ביקור רופאים מתחיל, ואת מבחינה שאחות חדשה יחסית מנסה כבר 20 דקות להכניס עירוי למטופל, בעוד שמטופלים אחרים באחריותה מצלצלים בפעמונים.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">מה תעשי?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q2-options">
+                    <button onclick="checkAnswer(this, false, 'rat2')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> תיגשי אליה ותגידי מול המטופל: "את מעכבת את העבודה, תני לי להכניס את העירוי".
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat2')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> תתעלמי ותתני לה ללמוד להתמודד עם עומס, זה חלק מתהליך ההכשרה שלה.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat2')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> תעני לפעמונים של המטופלים שלה בעצמך עד שהיא תסיים עם העירוי.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat2')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> תיכנסי לחדר, תחייכי ותגידי לה: "בואי ניקח הפסקה קטנה. אני אקרא לכונן/מרדים, בינתיים בואי נראה מי מצלצל בחדר 4".
+                    </button>
+                </div>
+                
+                <div id="rat2" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: De-escalation ותמיכה בצוות</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> פומביות היא קריטית. נזיפה או לקיחת המזרק מידה ירסקו את הביטחון של האחות החדשה מול המטופל. תשובה ד' מספקת פתרון של חילוץ אלגנטי ששומר על כבודה, מוודא שמטופלים אחרים יקבלו מענה, ומקדם בטיחות טיפול על ידי חילוצה מ"ראיית המנהרה" (Tunnel vision) של העירוי.</p>
+                </div>
+            </div>
+
+            <!-- Scenario 3 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">🚨</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 3: הסלמה קלינית (Escalation)</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> מטופל לאחר ניתוח מתלונן על כאבים חריגים והמדדים שלו מחשידים לירידת לחץ דם. הרופא התורן מתעקש שאלו כאבים רגילים לאחר ניתוח, רושם אופטלגין ומבקש לא להפריע לו. את עדיין חוששת לדימום פנימי.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">מה תעשי?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q3-options">
+                    <button onclick="checkAnswer(this, false, 'rat3')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> תתני את האופטלגין ותעקבי אחרי המטופל בעוד שעה כפי שהרופא הורה.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat3')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> תתעדי בתיק "הרופא סירב לבדוק לעומק" ותלכי למטופלים אחרים.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat3')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> תפעילי שרשרת הסלמה: תקראי לרופא כונן בכיר יותר ותעדכני את המפקחת.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat3')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> תתווכחי עם הרופא בצעקות בתחנת האחיות עד שיסכים לבדוק שוב.
+                    </button>
+                </div>
+                
+                <div id="rat3" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: תרבות בטיחות ואומץ מקצועי</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> בטיחות המטופל גוברת על היררכיה רפואית. אם אינטואיציה מקצועית ומדדים מראים הידרדרות, לא מספיק להסתתר מאחורי תיעוד או לוותר. האחמ"שית מחויבת להפעיל את נהלי ההסלמה של בית החולים ולקרוא לרופא בכיר יותר.</p>
+                </div>
+            </div>
+
+            <!-- Scenario 4 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">🗣️</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 4: ניהול קונפליקטים מול קהל</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> קרוב משפחה של מטופל צועק ומשפיל אחות צעירה במסדרון לעיני כולם כי היא איחרה במתן טיפול. האחות עומדת חסרת אונים ובוכה.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">מה התגובה המיידית שלך?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q4-options">
+                    <button onclick="checkAnswer(this, false, 'rat4')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> קריאה לאבטחה והמתנה בצד עד שיגיעו.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat4')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> חציצה פיזית עדינה, שחרור האחות מהסיטואציה ("רוני, גשי למשרד"), והזמנת האזרח לחדר שקט.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat4')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> נזיפה באחות הצעירה מול המשפחה כדי להרגיע את האזרח, ואז שיחת בירור איתה.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat4')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> איום על קרוב המשפחה שאם לא יפסיק לצעוק תזמיני לו משטרה.
+                    </button>
+                </div>
+                
+                <div id="rat4" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: הגנה על הצוות וניהול זירה</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> השלב הראשון בניהול אירוע אלימות מילולית הוא הפרדת כוחות והוצאת הקהל. האחות הצעירה במצב קיפאון, ולכן יש לקחת פיקוד, להרחיק אותה באסרטיביות מהזירה (לשמור עליה), ולשנות את המיקום של המשפחה הכועסת לחדר שקט כדי להוריד את גובה הלהבות.</p>
+                </div>
+            </div>
+
+            <!-- Scenario 5 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">🛡️</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 5: תרבות בטיחות (Just Culture)</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> אחות ותיקה (וחברה טובה) מודה בסוד שנתנה תרופה בדרך שגויה (IV במקום PO). היא מתחננת שלא תדווחי כדי שלא תוקם ועדת חקירה, ומבטיחה שהמדדים תקינים.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">כיצד תגיבי?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q5-options">
+                    <button onclick="checkAnswer(this, false, 'rat5')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> תסכימי לחכות שעתיים - אם המטופל יהיה בסדר, אין צורך לדווח ולעשות רעש.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat5')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> תדווחי עליה להנהלה מאחורי גבה כדי להימנע מעימות ישיר איתה.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat5')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> תבהירי לה שבטיחות המטופל קודמת לכל, תבדקו אותו יחד, ותדווחו על כך בצורה מסודרת כצוות.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat5')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> תגידי לה שזו בעיה שלה ושהיא צריכה להתמודד עם ההשלכות לבד.
+                    </button>
+                </div>
+                
+                <div id="rat5" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: תרבות של למידה מטעויות (Just Culture)</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> הסתרה מהווה עבירה על נהלי משרד הבריאות ומסכנת חיי אדם. דיווח מאחורי הגב או הפקרת האחות יהרסו את האמון בצוות ויגרמו לכך שבעתיד אחיות לא ידווחו על טעויות ("תרבות האשמה"). על האחמ"שית לעודד תרבות של דיווח שקוף תוך מתן גיבוי רגשי ומקצועי.</p>
+                </div>
+            </div>
+
+            <!-- Scenario 6 -->
+            <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-gray-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-2xl bg-gray-100 p-2 rounded-full">📋</span>
+                    <h3 class="text-2xl font-bold text-gray-800">תרחיש 6: אחריות מקצועית (Accountability)</h3>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6 text-gray-700 text-lg">
+                    <strong>הסיטואציה:</strong> במהלך החייאה חסר ציוד קריטי בעגלה. מוקדם יותר, חתמת על תקינות העגלה בפנקס, אך בפועל ביקשת מאחות אחרת לעשות את הבדיקה כי היית עסוקה, והיא פספסה את הציוד החסר.<br>
+                    <span class="font-semibold text-teal-700 mt-3 block">מי נושא באחריות המקצועית לכשל?</span>
+                </div>
+                <div class="space-y-3 mb-2" id="q6-options">
+                    <button onclick="checkAnswer(this, false, 'rat6')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>א.</strong> האחות שבדקה בפועל, כי היא זו שעשתה את הטעות ופספסה את הציוד.
+                    </button>
+                    <button onclick="checkAnswer(this, true, 'rat6')" data-correct="true" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ב.</strong> את (האחמ"שית), כיוון שחתמת מבלי לוודא בעצמך - האחריות הניהולית היא שלך.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat6')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ג.</strong> הנהלת בית החולים שלא סיפקה ציוד רזרבי.
+                    </button>
+                    <button onclick="checkAnswer(this, false, 'rat6')" class="option-btn w-full text-right p-4 border-2 border-gray-100 rounded-xl bg-white hover:bg-gray-50 text-gray-700 font-medium">
+                        <strong>ד.</strong> אף אחד, טעויות קורות בלחץ של בית חולים.
+                    </button>
+                </div>
+                
+                <div id="rat6" class="rationale-content bg-teal-50 border-2 border-teal-200 p-5 rounded-xl">
+                    <p class="font-bold text-teal-900 mb-2 flex items-center gap-2"><span class="text-xl">🎯</span> מיקוד לדיון: Accountability וניהול סיכונים</p>
+                    <p class="text-gray-800 leading-relaxed"><strong>רציונל:</strong> חתימה היא הצהרה משפטית קלינית. הענקת הסמכות לאחות אחרת (לבדוק את העגלה) אינה פוטרת את האחמ"שית מהאחריות לוודא שהבדיקה בוצעה כראוי. זהו מסר קריטי על משמעות החתימה והתיעוד בסיעוד.</p>
+                </div>
+            </div>
+
+        </div>
+        
+        <footer class="mt-16 pb-8 text-center text-gray-500 text-sm">
+            <p>נוצר עבור פיתוח מקצועי של אחיות | מקצועיות, איכות ובטיחות בטיפול</p>
+        </footer>
+
+    </main>
+
+    <script>
+        function checkAnswer(btn, isCorrect, rationaleId) {
+            const container = btn.parentElement;
+            const allButtons = container.querySelectorAll('button');
+
+            // 1. נטרל את כל הכפתורים באותה שאלה
+            allButtons.forEach(button => {
+                button.disabled = true;
+                button.classList.remove('hover:bg-gray-50', 'cursor-pointer');
+                button.classList.add('cursor-not-allowed', 'opacity-60');
+                
+                // חשוף את התשובה הנכונה בירוק בכל מקרה
+                if(button.dataset.correct === "true") {
+                    button.classList.remove('opacity-60', 'bg-white', 'border-gray-100', 'text-gray-700');
+                    button.classList.add('bg-green-100', 'border-green-500', 'text-green-900', 'shadow-sm');
+                    // נוסיף וי קטן אם זה לא כבר קיים
+                    if(!button.innerHTML.includes('✅')) {
+                        button.innerHTML = '<span class="inline-block ml-2">✅</span>' + button.innerHTML;
+                    }
+                }
+            });
+
+            // 2. אם המשתמש טעה - סמן את הלחיצה שלו באדום
+            if (!isCorrect) {
+                btn.classList.remove('opacity-60', 'bg-white', 'border-gray-100', 'text-gray-700');
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900', 'opacity-100');
+                btn.innerHTML = '<span class="inline-block ml-2">❌</span>' + btn.innerHTML;
+            }
+
+            // 3. פתח את הרציונל באנימציה
+            const rationale = document.getElementById(rationaleId);
+            rationale.classList.add('open');
+            
+            // גלול בעדינות להסבר כדי שהאחות תראה אותו מיד
+            setTimeout(() => {
+                rationale.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 300);
+        }
+    </script>
+</body>
+</html>
